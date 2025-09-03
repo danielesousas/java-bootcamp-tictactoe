@@ -10,7 +10,7 @@ public class Board {
 
     public Board() {
         for (Symbol[] symbols : matrix) {
-            Arrays.fill(symbols, Symbol.X);
+            Arrays.fill(symbols, Symbol.NONE);
         }
     }
 
@@ -27,11 +27,24 @@ public class Board {
         PrintWriter out = new PrintWriter(sw);
 
         for (int i = 0; i < SIZE; i++) {
+            boolean first = true;
             for (int j = 0; j < SIZE; j++) {
-                out.print(matrix[i][j] + " ");
+                if (!first) {
+                    out.print(" | ");
+                }
+                out.print(matrix[i][j] + "");
+                first = false;
+            }
+            out.println();
+            if (i + 1 < SIZE) {
+                for (int j = 0; j < SIZE; j++) {
+                    out.print("---");
+                }
+                out.println();
             }
         }
 
         return sw.toString();
+
     }
 }
